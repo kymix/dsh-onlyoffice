@@ -1,6 +1,6 @@
 # dsh-onlyoffice — DSH 侧栏 × ONLYOFFICE 实时编辑 Word 文档的离线部署套件
 
-在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的右侧辅助栏里**实时编辑 Word（.docx）文档**，同时智能体读写同一份工作区文件——人改智能体立即可见，智能体改浏览器即时刷新。编辑器使用自托管的 ONLYOFFICE Document Server，**全程本机/内网运行，数据不出域**。
+在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的右侧辅助栏里**实时编辑 Word（.docx）文档**，同时智能体读写同一份工作区文件——人改智能体立即可见，智能体改浏览器即时刷新。编辑器使用自托管的 ONLYOFFICE Document Server，**全程本地运行，数据不出本机**。
 
 ```
 ┌─ DSH 右侧栏标签（panel 插件，接管 *.docx 打开路由）
@@ -58,7 +58,7 @@ ONLYOFFICE 的 co-editing 只解决**多人**协同；智能体与编辑器**不
 
 ## 许可与合规
 
-本仓库代码 MIT（见 `LICENSE`）。ONLYOFFICE Docs 为 AGPLv3；中文字体（方正/中易 GB2312 等）为商业授权字体，本仓库不内置，`font-dl.js` 默认指向地方政务公开下载中心，使用者须自行确认授权范围。部署到内网涉密环境前请完成本单位合规评审。
+本仓库代码 MIT（见 `LICENSE`）。ONLYOFFICE Docs 为 AGPLv3；中文字体（方正/中易 GB2312 等）为商业授权字体，本仓库不内置，`font-dl.js` 默认指向地方政务公开下载中心，使用者须自行确认授权范围。部署到本地环境前请完成必要的授权与合规确认。
 
 ## 已知限制
 

@@ -10,6 +10,12 @@ if (-not (New-Object Security.Principal.WindowsPrincipal([Security.Principal.Win
 $custom = Join-Path $env:ProgramData 'ONLYOFFICE\Data\custom-fonts'
 New-Item -ItemType Directory -Force -Path $custom | Out-Null
 New-Item -ItemType Directory -Force -Path $Incoming | Out-Null
+# 自动解压 fonts-incoming 里的字体 zip（tar 优先：正确处理中文文件名；失败回退 Expand-Archive）
+foreach ($z in @(Get-ChildItem $Incoming -Filter *.zip -File)) {
+  Write-Output "unzipping: $($z.Name)"
+  tar.exe -xf $z.FullName -C $Incoming 2>$null
+  if ($LASTEXITCODE -ne 0) { Expand-Archive $z.FullName -DestinationPath $Incoming -Force }
+}
 $fonts = @(Get-ChildItem $Incoming -Recurse -Include *.ttf, *.ttc, *.otf -File)
 if (-not $fonts.Count) { Write-Output "no font files in $Incoming - put some and re-run"; exit 0 }
 $changed = $false

@@ -32,7 +32,7 @@ node mvp\server.js                  # 3) 可选：独立服务模式（默认由
 # 5) 打开任意工作区 .docx → 右侧栏直接进入 ONLYOFFICE 编辑
 ```
 
-字体验证：把你的授权字体（.ttf/.otf）放入 `fonts-incoming\`，管理员运行 `install-custom-fonts.ps1`。
+字体验证：`node font-dl.js` 从公开的政务下载中心（晋城市财政局）拉取 11 款常用公文字体包 → 管理员运行 `install-custom-fonts.ps1`（自动解压、安装、重建索引、注入中文名别名）。也可自备授权字体放入 `fonts-incoming\`。
 
 ## 目录结构
 
@@ -41,7 +41,7 @@ node mvp\server.js                  # 3) 可选：独立服务模式（默认由
 ├── install-custom-fonts.ps1 / add-font-aliases.cjs       字体 + 中文名别名
 ├── install-ds-plugins.ps1 / fetch-plugins.js             编辑器插件服务端预装
 ├── apply-ds-jwt*  apply-ds-config.js / run-sync.ps1      DS 配置同步（local.json 持久层）
-├── download.js                                           安装包获取器（IPv4/断点重试）
+├── download.js / font-dl.js / fetch-plugins.js         安装包/公文字体/插件获取器（二进制一律不入库）
 ├── mvp/          server.js 独立服务 + lib + docctl + test-loop（离线自测）
 ├── panel/        DSH bundle（Host 内嵌服务 + 工具注册 + Client 标签类型）
 └── docs/TROUBLESHOOTING.md   实测踩坑全记录（必读）
@@ -56,7 +56,7 @@ ONLYOFFICE 的 co-editing 只解决**多人**协同；智能体与编辑器**不
 
 ## 许可与合规
 
-本仓库代码 MIT（见 `LICENSE`）。ONLYOFFICE Docs 为 AGPLv3；**商业中文字体（方正/中易 GB2312 系列）不随任何形式分发**，需自行取得授权。部署到内网涉密环境前请完成本单位合规评审。
+本仓库代码 MIT（见 `LICENSE`）。ONLYOFFICE Docs 为 AGPLv3；中文字体（方正/中易 GB2312 等）为商业授权字体，本仓库不内置，`font-dl.js` 默认指向地方政务公开下载中心，使用者须自行确认授权范围。部署到内网涉密环境前请完成本单位合规评审。
 
 ## 已知限制
 

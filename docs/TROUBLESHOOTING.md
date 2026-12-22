@@ -33,6 +33,7 @@
 
 - **中文名不匹配 = 版式偏移的头号原因**：docx 声明"仿宋_GB2312/宋体"，而字体内部名是 `FangSong_GB2312/SimSun`。`add-font-aliases.cjs` 向 AllFonts.js 注入中文别名（幂等、自动备份 `.dshbak`）；`install-custom-fonts.ps1` 每次重建索引后自动重放。
 - 验证方法：`sdkjs/common/AllFonts.js` 中检索 `["宋体",`；编辑器字体下拉显示中文别名。
+- **文档语言/文字校对语言总是英文**：ONLYOFFICE 读 `w:lang/@w:eastAsia`（东亚槽），python-docx 模板与 x2t 往返常把该槽留成 `en-US`（即使 `val` 是 zh-Hans）。用 `set-doc-eastlang.py` 批量修正；编辑器里手动改"文档校对语言"并保存也可持久化到该文件。
 
 ## 安全基线（本套件已内置）
 

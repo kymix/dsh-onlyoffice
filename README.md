@@ -34,6 +34,8 @@ node mvp\server.js                  # 3) 可选：独立服务模式（默认由
 
 字体验证：`node font-dl.js` 从公开的政务下载中心（晋城市财政局）拉取 11 款常用公文字体包 → 管理员运行 `install-custom-fonts.ps1`（自动解压、安装、重建索引、注入中文名别名）。也可自备授权字体放入 `fonts-incoming\`。
 
+文档语言：ONLYOFFICE 的"文档/文字语言"读取 OOXML 的 `w:lang/@w:eastAsia`（东亚语言槽）。python-docx 生成的文档常见 `val=zh-Hans` 但 `eastAsia=en-US` 的错位，导致编辑器每次打开"文档校对语言"都显示英文、中文按英文规则校对。修复：`python set-doc-eastlang.py <docx|目录>`（幂等、自动备份、跳过锁定文件）。新生成的文档建议直接声明 `eastAsia="zh-CN"`。
+
 ## 目录结构
 
 ```

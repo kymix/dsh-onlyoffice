@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ONLYOFFICE 面板编辑器",
+    "description": "在右侧辅助栏用本机 ONLYOFFICE Document Server 直接编辑 Word（.docx），保存实时写回智能体读取的同一份工作区文件。需要本机的 onlyoffice-deploy 套件在运行（Document Server：http://localhost；MVP 服务：http://127.0.0.1:9000）。",
+    "detail": "docs/DETAIL.md"
+  }
+}

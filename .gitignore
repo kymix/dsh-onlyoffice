@@ -1,0 +1,22 @@
+# 二进制与运行态一律不入库（用 download.js / font-dl.js / fetch-plugins.js 现场获取）
+installer/
+runtime/
+node_modules/
+
+# 密钥与运行数据（含敏感信息，严禁提交）
+mvp/config.json
+mvp/keys.json
+mvp/docs/
+mvp/events/
+sdkjs-plugins/v1/
+
+# 日志与产物
+*.log
+*.zip
+*.zip.sha256.txt
+
+# 字体/插件暂存：只跟踪说明文件
+fonts-incoming/*
+!fonts-incoming/README.txt
+sdkjs-plugins/*
+!sdkjs-plugins/README.txt

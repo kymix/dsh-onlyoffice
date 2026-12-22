@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>DSH × ONLYOFFICE MVP</title>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: "Microsoft YaHei", sans-serif; }
+    #bar { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #1f3864; color: #fff; }
+    #bar button { padding: 4px 12px; cursor: pointer; }
+    #status { font-size: 12px; opacity: .85; }
+    #ph { height: calc(100% - 40px); }
+  </style>
+</head>
+<body>
+  <div id="bar">
+    <strong>ONLYOFFICE 实时编辑（MVP）</strong>
+    <button onclick="location.reload()">刷新文档</button>
+    <span id="status">加载中…</span>
+  </div>
+  <div id="ph"></div>
+  <script>
+    const NAME = __NAME_JSON__;
+    async function boot() {
+      const st = document.getElementById('status');
+      try {
+        const r = await fetch('/api/config/' + encodeURIComponent(NAME));
+        if (!r.ok) throw new Error('文档不存在？放到 docs/ 目录后刷新。HTTP ' + r.status);
+        const { config, dsApiJs } = await r.json();
+        st.textContent = '版本 key: ' + config.document.key;
+        const s = document.createElement('script');
+        s.src = dsApiJs;
+        s.onload = () => new DocsAPI.DocEditor('ph', config);
+        s.onerror = () => { st.textContent = '无法加载 Document Server（' + dsApiJs + '）——DS 服务装好了吗？'; };
+        document.head.appendChild(s);
+      } catch (e) { st.textContent = '错误: ' + e.message; }
+    }
+    boot();
+  </script>
+</body>
+</html>

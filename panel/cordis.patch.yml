@@ -1,0 +1,11 @@
+- insert:
+    - id: onlyoffice-panel
+      name: '@local/onlyoffice-panel'
+      config:
+        port: 9000
+        dsOrigin: 'http://localhost:9980'   # DS 前端地址（install-ds.ps1 选定的端口）
+        # allowedRoots: 允许编辑的目录（DSH 工作区），留空则回退为插件所在目录的上级
+        # 示例:
+        # allowedRoots:
+        #   - 'D:\my-workspace'
+        allowedRoots: []

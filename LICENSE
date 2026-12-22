@@ -1,0 +1,25 @@
+MIT License
+
+Copyright (c) 2026 dsh-onlyoffice contributors
+
+本仓库中的部署脚本、MVP 服务与 DSH 面板插件代码按 MIT 许可发布。
+
+第三方组件不在本仓库内分发，需现场获取并遵守其各自许可：
+- ONLYOFFICE Document Server / Docs —— GNU AGPL v3（https://github.com/ONLYOFFICE/DocumentServer）
+- ONLYOFFICE 编辑器插件 —— 见各插件仓库许可（https://github.com/ONLYOFFICE/ 下 plugin-* 系列）
+- Redis for Windows（tporadowski 移植）—— BSD 3-Clause
+- Node.js —— MIT
+- 中文字体（方正 / 中易 GB2312 等）为商业授权字体，不随任何形式分发，
+  使用者须自行获得授权后放入 fonts-incoming/。（霞鹜文楷为 SIL OFL 1.1，可自由分发。）
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

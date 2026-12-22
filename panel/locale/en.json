@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ONLYOFFICE panel editor",
+    "description": "Opens Word (.docx) files in the right sidebar with a locally installed ONLYOFFICE Document Server. Edits save back to the same workspace file the agent reads. Requires the local onlyoffice-deploy stack (Document Server on http://localhost, MVP service on http://127.0.0.1:9000).",
+    "detail": "docs/DETAIL.md"
+  }
+}
